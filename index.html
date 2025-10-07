@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ledger — Easy Money Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Ledger — Easy Money Tracker</h1>
+      <div class="header-actions">
+        <button id="exportBtn" class="btn">Export JSON</button>
+        <button id="importBtn" class="btn">Import JSON</button>
+        <button id="resetBtn" class="btn danger">Reset</button>
+        <input id="importFile" type="file" accept=".json" style="display:none;">
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="topcards">
+        <div class="card">
+          <div class="card-label">Total Income</div>
+          <div id="totalIncome" class="card-value">0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Total Expense</div>
+          <div id="totalExpense" class="card-value">0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Balance</div>
+          <div id="balance" class="card-value">0</div>
+        </div>
+        <div class="card small">
+          <div class="card-label">Monthly Budget</div>
+          <input id="monthlyBudget" type="number" placeholder="0" min="0">
+          <button id="saveBudget" class="btn small">Save</button>
+        </div>
+      </section>
+
+      <section class="quick-add card">
+        <h2>Quick Add Transaction</h2>
+        <form id="quickForm" class="form-inline">
+          <select id="txType">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <input id="txAmount" type="number" placeholder="Amount" required min="0" step="0.01">
+          <input id="txNote" type="text" placeholder="Note (optional)">
+          <input id="txDate" type="date">
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="history card">
+        <h2>History</h2>
+        <div class="history-controls">
+          <label>Show:
+            <select id="filterType">
+              <option value="all">All</option>
+              <option value="income">Income</option>
+              <option value="expense">Expense</option>
+            </select>
+          </label>
+          <label>Month:
+            <select id="filterMonth"></select>
+          </label>
+          <button id="clearFilters" class="btn small">Clear</button>
+          <button id="downloadCsv" class="btn small">Download CSV</button>
+        </div>
+        <ul id="txList" class="list"></ul>
+      </section>
+
+      <section class="analysis card">
+        <h2>Analysis</h2>
+        <div id="analysisText" class="analysis-text"></div>
+        <div class="chart-wrap"><canvas id="chart" height="120"></canvas></div>
+      </section>
+
+      <section class="debt-savings card">
+        <div class="col">
+          <h3>Debts</h3>
+          <form id="debtForm" class="form-inline small">
+            <input id="debtName" placeholder="Who" type="text" required>
+            <input id="debtAmount" type="number" placeholder="Amount" min="0" required>
+            <input id="debtDate" type="date">
+            <button class="btn small" type="submit">Add Debt</button>
+          </form>
+          <ul id="debtList" class="list"></ul>
+        </div>
+        <div class="col">
+          <h3>Savings Goal</h3>
+          <input id="savingsGoal" type="number" placeholder="Goal amount">
+          <button id="saveGoal" class="btn small">Save Goal</button>
+          <div class="progress">
+            <div id="savingsProgress"></div>
+          </div>
+          <div id="savingsText" class="small muted"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>Ledger — local-only. Data stored in your browser.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
